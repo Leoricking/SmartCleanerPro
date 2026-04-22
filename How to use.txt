@@ -1,0 +1,92 @@
+使用方式
+
+存成：
+cleaner_gui.py
+
+執行：
+python cleaner_gui.py
+
+打包成 .exe（真正像軟體）
+
+smartCleanerPro/
+│
+├─ gui.py
+├─ cleaner.py
+├─ scanner/          ← Rust（Deep Scan 用）
+│   ├─ Cargo.toml
+│   └─ src/
+│       └─ main.rs
+├─ run.bat
+
+執行 rustup-init.exe
+選
+1) Default installation
+cargo --version
+
+cd D:\code\Claude\auto_clean
+cargo new scanner
+cd scanner
+src/main.rs
+安裝：
+
+👉 Visual Studio Build Tools
+📥 下載
+👉 https://visualstudio.microsoft.com/visual-cpp-build-tools/
+👉 一定要勾：
+
+✔ Desktop development with C++
+
+然後確認：
+
+✔ MSVC v143
+✔ Windows 10/11 SDK
+🔁 安裝完
+
+👉 重開 PowerShell
+✅ 重新編譯 main.rs
+cd D:\code\Claude\smartCleanerPro\scanner
+cargo add walkdir
+cargo build --release
+
+✅ 重新編譯 Cargo.toml
+cargo build --release
+
+👉 會得到：
+scanner\target\release\scanner.exe
+
+# 測試
+PS D:\code\Claude\smartCleanerPro\scanner> 
+.\target\release\scanner.exe "C:\Windows\Temp"
+
+
+🚀 下一步（很關鍵）
+
+現在你要做的是：
+
+1️⃣ 找到 exe
+
+路徑在：
+
+D:\code\Claude\auto_clean\scanner\target\release\scanner.exe
+2️⃣ 複製到 GUI 目錄
+
+👉 複製到：
+
+D:\code\Claude\auto_clean\
+
+👉 跟你的：
+
+gui.py
+cleaner_gui.py
+
+同一層, 如果沒放同一層：
+
+👉 Python 會報錯：scanner.exe not found
+
+🚀 3️⃣ 測試 GUI（最重要）
+
+執行：python gui.py
+
+pyinstaller --onefile --noconsole gui.py
+dist/gui.exe
+
