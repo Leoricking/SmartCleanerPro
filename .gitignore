@@ -1,34 +1,40 @@
-# ===== Python =====
+# Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 *.log
 
-# ===== Build / Packaging =====
+# Virtual env
+.venv/
+venv/
+env/
+
+# PyInstaller
 build/
 dist/
 *.spec
 
-# ===== EXE =====
+# Binary / generated
 *.exe
 *.dll
+*.pdb
 
-# ===== OS =====
-.DS_Store
-Thumbs.db
+# Rust legacy / optional
+scanner/target/
+scanner/.git/
+target/
 
-# ===== IDE =====
+# Temp / installers / old experiments
+Install/
+old/
+scoped_dir*/
+*.tmp
+
+# IDE
 .vscode/
 .idea/
 
-# ===== Temp / runtime =====
-*.tmp
-
-# ===== Rust =====
-scanner/target/
-scanner/.git/
-
-# ===== Installer =====
-Install/
-scoped_dir*/
+# OS
+Thumbs.db
+.DS_Store

@@ -1,92 +1,82 @@
-使用方式
+Smart Cleaner Pro 使用方式
 
-存成：
-cleaner_gui.py
+==============================
+🚀 啟動方式
+==============================
 
-執行：
-python cleaner_gui.py
+方法 1（建議）
+雙擊：
+run.bat
 
-打包成 .exe（真正像軟體）
-
-smartCleanerPro/
-│
-├─ gui.py
-├─ cleaner.py
-├─ scanner/          ← Rust（Deep Scan 用）
-│   ├─ Cargo.toml
-│   └─ src/
-│       └─ main.rs
-├─ run.bat
-
-執行 rustup-init.exe
-選
-1) Default installation
-cargo --version
-
-cd D:\code\Claude\auto_clean
-cargo new scanner
-cd scanner
-src/main.rs
-安裝：
-
-👉 Visual Studio Build Tools
-📥 下載
-👉 https://visualstudio.microsoft.com/visual-cpp-build-tools/
-👉 一定要勾：
-
-✔ Desktop development with C++
-
-然後確認：
-
-✔ MSVC v143
-✔ Windows 10/11 SDK
-🔁 安裝完
-
-👉 重開 PowerShell
-✅ 重新編譯 main.rs
-cd D:\code\Claude\smartCleanerPro\scanner
-cargo add walkdir
-cargo build --release
-
-✅ 重新編譯 Cargo.toml
-cargo build --release
-
-👉 會得到：
-scanner\target\release\scanner.exe
-
-# 測試
-PS D:\code\Claude\smartCleanerPro\scanner> 
-.\target\release\scanner.exe "C:\Windows\Temp"
+方法 2
+python gui.py
 
 
-🚀 下一步（很關鍵）
+==============================
+🧹 功能說明
+==============================
 
-現在你要做的是：
+Cleaning Mode：
 
-1️⃣ 找到 exe
+Safe
+→ 只清 Temp / Windows Update
+→ 最安全
 
-路徑在：
+Normal（推薦）
+→ 加上 App Cache / GPU Cache / Crash Dumps
 
-D:\code\Claude\auto_clean\scanner\target\release\scanner.exe
-2️⃣ 複製到 GUI 目錄
+Aggressive
+→ 全清（含 Cookies / Sessions）
+→ 可能登出網站
 
-👉 複製到：
 
-D:\code\Claude\auto_clean\
+==============================
+📂 Clean Categories
+==============================
 
-👉 跟你的：
+System Temp
+Windows Update Cache
+App Cache
+Dev Cache
+GPU / Shader Cache
+Crash Dumps
+Browser Cache
+Browser Cookies ⚠
+Browser Sessions ⚠
 
-gui.py
-cleaner_gui.py
+⚠ Cookies / Sessions：
+會登出網站（但不會刪密碼）
 
-同一層, 如果沒放同一層：
 
-👉 Python 會報錯：scanner.exe not found
+==============================
+🔍 操作流程
+==============================
 
-🚀 3️⃣ 測試 GUI（最重要）
+1️⃣ Analyze
+→ 掃描可清理檔案
 
-執行：python gui.py
+2️⃣ Quick Clean
+→ 一鍵掃描 + 清理
 
-pyinstaller --onefile --noconsole gui.py
-dist/gui.exe
+3️⃣ Clean Selected
+→ 清理已掃描檔案
 
+4️⃣ Stop
+→ 中斷
+
+5️⃣ Windows Component Cleanup
+→ DISM 深度清理
+
+6️⃣ Empty Recycle Bin
+→ 清空資源回收桶
+
+
+==============================
+⚠ 注意
+==============================
+
+建議：
+
+✔ 平常用 Normal
+✔ 不要亂開 Aggressive
+✔ 公司電腦先測試
