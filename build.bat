@@ -1,4 +1,4 @@
 @echo off
 pip install pyinstaller
-pyinstaller --onefile --noconsole app\gui.py
+pyinstaller --onefile --noconsole --add-data "stability.py;." gui.py
 pause

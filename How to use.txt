@@ -1,82 +1,210 @@
 Smart Cleaner Pro 使用方式
+================================
 
 ==============================
 🚀 啟動方式
 ==============================
 
 方法 1（建議）
-雙擊：
+右鍵 → 以系統管理員身分執行：
 run.bat
 
 方法 2
 python gui.py
 
+System Stability 功能需要系統管理員權限。
+非管理員模式只能分析，無法套用系統設定。
+
 
 ==============================
-🧹 功能說明
+🧹 一般清理功能
 ==============================
 
 Cleaning Mode：
 
-Safe
-→ 只清 Temp / Windows Update
-→ 最安全
+Safe（安全）
+→ 只清 Temp / Windows Update Cache
+→ 最安全，不影響任何軟體
 
 Normal（推薦）
-→ 加上 App Cache / GPU Cache / Crash Dumps
+→ 加上 App Cache / GPU Cache / Crash Dumps / 瀏覽器快取
 
-Aggressive
+Aggressive（積極）
 → 全清（含 Cookies / Sessions）
-→ 可能登出網站
+→ 可能登出網站（不會刪密碼）
 
 
 ==============================
 📂 Clean Categories
 ==============================
 
-System Temp
-Windows Update Cache
-App Cache
-Dev Cache
-GPU / Shader Cache
-Crash Dumps
-Browser Cache
-Browser Cookies ⚠
-Browser Sessions ⚠
+System Temp             ✓ 安全
+Windows Update Cache    ✓ 安全
+App Cache               ◉ 一般
+Dev Cache               ◉ 一般
+GPU / Shader Cache      ◉ 一般
+Crash Dumps             ◉ 一般
+Browser Cache           ◉ 一般
+Browser Cookies         ⚠ 會登出網站
+Browser Sessions        ⚠ 會登出網站
 
 ⚠ Cookies / Sessions：
 會登出網站（但不會刪密碼）
-
 
 ==============================
 🔍 操作流程
 ==============================
 
-1️⃣ Analyze
-→ 掃描可清理檔案
+1️⃣  Analyze
+→ 掃描可清理檔案（不會刪除）
 
-2️⃣ Quick Clean
+2️⃣  Quick Clean
 → 一鍵掃描 + 清理
 
-3️⃣ Clean Selected
-→ 清理已掃描檔案
+3️⃣  Clean Selected
+→ 清理 Analyze 已掃描的檔案
 
-4️⃣ Stop
-→ 中斷
+4️⃣  Stop
+→ 中斷目前操作
 
-5️⃣ Windows Component Cleanup
-→ DISM 深度清理
+5️⃣  Windows Component Cleanup
+→ 執行 DISM 深度清理 WinSxS（需等候幾分鐘）
 
-6️⃣ Empty Recycle Bin
+6️⃣  Empty Recycle Bin
 → 清空資源回收桶
 
 
 ==============================
-⚠ 注意
+⚡ System Stability 頁面
 ==============================
 
-建議：
+用途：將高 IO 操作（TEMP、CrashDump、Pagefile）從 C: 移至 D: 或 E:，降低 C: 壓力，減少藍屏風險。
 
-✔ 平常用 Normal
-✔ 不要亂開 Aggressive
-✔ 公司電腦先測試
+──────────────────────
+手動 IO 分流
+──────────────────────
+1. 選擇目標磁碟（D: 或 E:）
+2. 點「磁碟安全檢查」確認磁碟健康
+3. 選擇 Crash Dump 類型：
+   - Small Memory Dump（建議）
+   - Kernel Dump
+4. 選擇 Pagefile 模式：
+   - 不修改：不動 Pagefile
+   - 建議配置：C: 2–4 GB + 目標磁碟 16–32 GB（推薦）
+   - 自訂大小：手動輸入 MB 數值
+5. 點「⚡ 套用設定」
+   → 自動備份現有設定
+   → 建立資料夾、重導 TEMP、設定 Dump / Pagefile
+   → 套用後提示重新開機
+6. 點「↩ Rollback 還原」可恢復套用前的所有設定
+
+
+──────────────────────
+🚀 自動分析最佳 IO 配置
+──────────────────────
+點「🚀 自動分析最佳 IO 配置」按鈕：
+
+自動掃描 C / D / E 磁碟，評估：
+  • 磁碟是否存在、是否為固定磁碟
+  • 可用空間（需 ≥ 50 GB）
+  • SMART 健康狀態
+  • SSD / HDD 類型（SSD 優先）
+
+計算最佳配置並顯示在「Plan Preview」：
+  範例輸出：
+  ═══ Recommended IO Plan ═══
+    TEMP / TMP   → E:\Temp
+    CrashDump    → E:\CrashDump
+    Pagefile:
+      C:\pagefile.sys  2048–4096 MB
+      E:\pagefile.sys  16384–32768 MB
+  ─── Reasons ───
+    E: 最佳磁碟 (SSD, 450 GB 可用, 健康狀態: Healthy)
+    C: 保留 OS 磁碟的小型 Pagefile，減輕 C: 壓力
+
+不會自動套用，只顯示預覽。
+
+
+──────────────────────
+🛡 一鍵穩定模式
+──────────────────────
+點「🛡 一鍵穩定模式」按鈕：
+
+步驟：
+  1. 使用已有分析結果（或先執行自動分析）
+  2. 顯示確認視窗（含完整 Plan Preview）
+  3. 建立備份快照（供 Rollback 使用）
+  4. 套用 TEMP → CrashDump → Pagefile
+  5. 寫入 Log
+  6. 提示重新開機
+
+套用後可使用「↩ Rollback 還原」恢復所有設定。
+
+
+==============================
+🧠 藍畫面 / Kernel Filter 分析
+==============================
+
+點「🔍 分析藍畫面 / Filter 風險」按鈕。
+
+自動檢查 8 個風險因素：
+  1. C: 剩餘空間（< 10 GB 高風險，< 30 GB 中風險）
+  2. C: 有大型應用程式（Steam / 遊戲 / conda / node_modules）
+  3. 偵測到 Crash Dump 檔案（MEMORY.DMP / Minidump）
+  4. TEMP/TMP 仍在 C:
+  5. Pagefile 僅在 C:
+  6. CrashDump 路徑在 C:
+  7. Windows Update 快取過大（SoftwareDistribution\Download > 2 GB）
+  8. 使用者 Temp 資料夾過大（AppData\Local\Temp > 1 GB）
+會額外檢查「軟體層核心攔截」風險，不再只看 TEMP / Dump / Pagefile。
+
+適用情境：
+  • 已完成 IO 分流，但仍出現 0x109 / Ntfs.sys
+  • MemTest86+ 通過、CrystalDiskInfo 正常
+  • fltmc filters 看到 rtp1 / rtp2 / BdSentry
+
+會檢查：
+  1. Avira / Endpoint Protection file-system filters：rtp1、rtp2
+  2. Endpoint Protection / Bitdefender-engine sentinel：BdSentry
+  3. BlueStacks / Riot Vanguard / FortiClient / VPN 類核心驅動
+  4. 最近 14 天內的 Minidump
+  5. Microsoft Defender 是否已啟用
+  6. 原本 v2 的 IO / C 槽 / TEMP / Dump / Pagefile 風險
+
+輸出風險分數與等級：
+  🟢 Low     0–30  → 系統設定良好
+  🟡 Medium 31–70  → 有風險因素，建議處理
+  🔴 High   71–100 → 建議立即執行一鍵穩定模式
+
+每個因素都附有可操作的具體建議。
+如果報告出現：
+  高風險檔案系統 Filter Driver
+  rtp1 / rtp2 / BdSentry
+
+建議流程：
+  1. 完整解除安裝 Avira / Endpoint Protection
+  2. 重開機
+  3. 用系統管理員 CMD 執行：
+       fltmc filters
+  4. 確認 rtp1 / rtp2 / BdSentry 消失
+  5. 到 Windows 安全性確認 Microsoft Defender 即時防護啟用
+  6. 觀察 1–3 天是否還有 0x109 / Ntfs.sys
+
+注意：
+  • 不建議直接手動刪除 rtp1.sys / rtp2.sys / BdSentry.sys
+  • 請優先使用 Avira 或官方 removal tool 移除
+  • 移除第三方防毒後，Windows Defender 通常會自動接手
+
+==============================
+⚠ 注意事項
+==============================
+
+✔ System Stability 套用後需重新開機才完整生效
+✔ 若需取消重開機倒數：在命令提示字元執行 shutdown /a
+✔ 所有設定都可 Rollback 還原
+✔ Steam library 不會自動搬移，只顯示建議
+✔ 不會刪除使用者資料或密碼
+✔ 公司電腦建議先測試，確認無影響後再正式使用
+✔ 建議平常使用 Normal 模式，避免 Aggressive
+
+Log 檔位置：<目標磁碟>:\SmartCleanerPro\Logs\stability.log
