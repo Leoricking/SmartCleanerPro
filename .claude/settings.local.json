@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m py_compile stability.py)",
+      "Bash(python -m py_compile gui.py)"
+    ]
+  }
+}
