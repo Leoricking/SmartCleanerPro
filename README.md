@@ -197,7 +197,7 @@ Output: `dist/gui.exe`
 8. **Non-admin test** — run `python gui.py` without elevation; click Apply; confirm the admin-warning dialog appears and system/dump/pagefile steps log "SKIP: 需要系統管理員權限".
 9. **Reboot prompt** — confirm "立即重新開機" triggers a 30-second `shutdown /r` (cancel with `shutdown /a`).
 
-## Testing — v2 Features
+## Testing — Features
 
 10. **Auto IO Plan** — click "🚀 自動分析最佳 IO 配置". Confirm scan runs in background, Plan Preview shows drive assignments and reasons.
 11. **Plan Preview — no secondary drive** — disconnect/disable D: and E:; confirm warning "只有 C: 可用" is shown and `viable=False`.
@@ -207,27 +207,3 @@ Output: `dist/gui.exe`
 15. **Rollback after one-click** — confirm "↩ Rollback 還原" restores settings after one-click stable mode.
 
 ---
-
-## git commit message
-
-```
-feat: v2 – Auto IO Plan, One-click Stable Mode, BSOD Risk Analyzer
-
-stability.py:
-- scan_drives() / _scan_single_drive(): scan C/D/E for type, space, SMART, SSD/HDD
-- _check_smart_full(): extended SMART query including MediaType (SSD detection)
-- _dir_size_gb(): fast directory-size estimator with file-count limit
-- build_auto_io_plan(): score-based optimal IO layout generator
-- format_io_plan(): human-readable plan preview text
-- apply_io_plan(): apply the auto plan (TEMP, CrashDump, Pagefile)
-- analyze_bsod_risk(): 8-factor BSOD risk scorer (0–100, Low/Medium/High)
-- format_bsod_report(): formatted risk report with factors and recommendations
-
-gui.py (System Stability tab):
-- "🚀 自動分析最佳 IO 配置" button + Plan Preview text panel
-- "🛡 一鍵穩定模式" button: analyse → confirm → backup → apply → log → reboot
-- "🔍 分析藍畫面風險" button + score label + analysis report panel
-- New event kinds: stability_plan_ready, stability_oneclick_ready, stability_bsod_ready
-- All new operations run in worker threads; all exceptions caught; GUI never crashes
-- Non-admin mode: analysis runs fully; system writes are skipped with logged warning
-```
